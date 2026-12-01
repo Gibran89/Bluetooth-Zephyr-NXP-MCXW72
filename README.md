@@ -24,8 +24,13 @@ sobre Zephyr RTOS y las placas **NXP FRDM-MCXW72** y **FRDM-MCXW71**.
 
 ```bash
 git clone <url-del-repo> Bluetooth-Zephyr-NXP-MCXW72
-cd Bluetooth-Zephyr-NXP-MCXW72
+```
 
+```bash
+cd Bluetooth-Zephyr-NXP-MCXW72
+```
+
+```bash
 docker build \
   --build-arg UID=$(id -u) \
   --build-arg GID=$(id -g) \
@@ -115,19 +120,30 @@ release más antigua (p. ej. v4.1) provoca un error de verificación de versión
 Si cambias el tag de la imagen base, ajusta también esta versión.
 
 ## 4. Build de validación
-
 ```bash
 cd /workdir/zephyrproject
+```
+Si tienes la **FRDM-MCXW72**
+```bash
 west build -p always -b frdm_mcxw72 -d build-mcxw72 zephyr/samples/basic/blinky -- -DCONFIG_BUILD_OUTPUT_HEX=y
 ```
-
-Si termina con `Memory region ... Used Size`, tu entorno está listo.
 
 Si tienes la **FRDM-MCXW71**, usa la board `frdm_mcxw71` y su propio directorio:
 
 ```bash
 west build -p always -b frdm_mcxw71 -d build-mcxw71 zephyr/samples/basic/blinky -- -DCONFIG_BUILD_OUTPUT_HEX=y
 ```
+
+Si termina con `Memory region ... Used Size`, tu entorno está listo.
+
+[2/156] Generating include/generated/zephyr/version.h
+-- Zephyr version: 4.4.2 (/workdir/zephyrproject/zephyr), build: v4.4.2
+[156/156] Linking C executable zephyr/zephyr.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:       17472 B         2 MB      0.83%
+             RAM:        4016 B       232 KB      1.69%
+            SMU2:           0 B        64 KB      0.00%
+        IDT_LIST:           0 B        32 KB      0.00%
 
 Cada placa tiene su directorio de build (`build-mcxw72`, `build-mcxw71`), independientes entre sí.
 `-p always` limpia el directorio indicado antes de compilar; no lo uses sobre un
@@ -155,7 +171,7 @@ cambiarlo, consulta la documentación de la placa y sus instrucciones para JP5.
 
 ### 5.1 Instalar LinkServer (solo una vez)
 
-1. Descarga el **MCUXpresso Installer** desde el sitio de NXP (requiere cuenta gratuita).
+1. Descarga el **MCUXpresso Installer** desde el [sitio de NXP](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-installer:MCUXPRESSO-INSTALLER?gad_source=1&gad_campaignid=24106955438&gclid=EAIaIQobChMIudHatuuLlwMV-1R_AB14MisoEAAYASAAEgJLevD_BwE),requiere cuenta gratuita.
 2. Ejecútalo como root:
    ```bash
    chmod +x MCUXpressoInstaller.deb.bin
