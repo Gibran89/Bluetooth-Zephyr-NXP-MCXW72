@@ -136,14 +136,14 @@ west build -p always -b frdm_mcxw71 -d build-mcxw71 zephyr/samples/basic/blinky 
 
 Si termina con ....
 
-`[2/156] Generating include/generated/zephyr/version.h
--- Zephyr version: 4.4.2 (/workdir/zephyrproject/zephyr), build: v4.4.2
-[156/156] Linking C executable zephyr/zephyr.elf
-Memory region         Used Size  Region Size  %age Used
-           FLASH:       17472 B         2 MB      0.83%
-             RAM:        4016 B       232 KB      1.69%
-            SMU2:           0 B        64 KB      0.00%
-        IDT_LIST:           0 B        32 KB      0.00%`
+`[2/156] Generating include/generated/zephyr/version.h`
+`-- Zephyr version: 4.4.2 (/workdir/zephyrproject/zephyr), build: v4.4.2`
+`[156/156] Linking C executable zephyr/zephyr.elf`
+`Memory region         Used Size  Region Size  %age Used`
+`           FLASH:       17472 B         2 MB      0.83%`
+`             RAM:        4016 B       232 KB      1.69%`
+`            SMU2:           0 B        64 KB      0.00%`
+`        IDT_LIST:           0 B        32 KB      0.00%`
 tu entorno esta listo.
 
 Cada placa tiene su directorio de build (`build-mcxw72`, `build-mcxw71`), independientes entre sí.
