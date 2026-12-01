@@ -16,6 +16,8 @@ sobre Zephyr RTOS y las placas **NXP FRDM-MCXW72** y **FRDM-MCXW71**.
 - Docker instalado y funcionando sin `sudo` (`docker run hello-world`)
 - ~10 GB de espacio libre en disco
 - Placa NXP FRDM-MCXW72 o FRDM-MCXW71 con cable USB-C
+- Git
+- Cuenta de GitHub
 - Cuenta de [NXP](https://login.nxp.com/nxp1b2c.onmicrosoft.com/b2c_1a_signin_totpsmsv6/oauth2/v2.0/authorize?p=B2C_1A_SIGNIN_TOTPSMSV6&ui_locales=en&scope=187ec916-dd1e-4335-9b68-a8cf564ca810+openid&response_type=code&redirect_uri=https%3A%2F%2Fwww.nxp.com%2Fsecurity%2Flogin%2FAzureClient&state=a1cdbea19b&prompt=login&nonce=1fJRpXLNOUv3E1FSVFadgqFB1mYfVs9SCsia-ykkhac&client_id=187ec916-dd1e-4335-9b68-a8cf564ca810)
 - **LinkServer** instalado en el host (paso 5.1)
 
