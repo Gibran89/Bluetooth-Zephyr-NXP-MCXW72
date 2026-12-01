@@ -120,10 +120,13 @@ release más antigua (p. ej. v4.1) provoca un error de verificación de versión
 Si cambias el tag de la imagen base, ajusta también esta versión.
 
 ## 4. Build de validación
+
 ```bash
 cd /workdir/zephyrproject
 ```
-Si tienes la **FRDM-MCXW72**
+
+Si tienes la **FRDM-MCXW72**:
+
 ```bash
 west build -p always -b frdm_mcxw72 -d build-mcxw72 zephyr/samples/basic/blinky -- -DCONFIG_BUILD_OUTPUT_HEX=y
 ```
@@ -134,17 +137,18 @@ Si tienes la **FRDM-MCXW71**, usa la board `frdm_mcxw71` y su propio directorio:
 west build -p always -b frdm_mcxw71 -d build-mcxw71 zephyr/samples/basic/blinky -- -DCONFIG_BUILD_OUTPUT_HEX=y
 ```
 
-Si termina con ....
+Si termina con `Memory region ... Used Size`, tu entorno está listo. La salida debe terminar de forma similar a:
 
-`[2/156] Generating include/generated/zephyr/version.h`
-`-- Zephyr version: 4.4.2 (/workdir/zephyrproject/zephyr), build: v4.4.2`
-`[156/156] Linking C executable zephyr/zephyr.elf`
-`Memory region         Used Size  Region Size  %age Used`
-`           FLASH:       17472 B         2 MB      0.83%`
-`             RAM:        4016 B       232 KB      1.69%`
-`            SMU2:           0 B        64 KB      0.00%`
-`        IDT_LIST:           0 B        32 KB      0.00%`
-tu entorno esta listo.
+```text
+[2/156] Generating include/generated/zephyr/version.h
+-- Zephyr version: 4.4.2 (/workdir/zephyrproject/zephyr), build: v4.4.2
+[156/156] Linking C executable zephyr/zephyr.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:       17472 B         2 MB      0.83%
+             RAM:        4016 B       232 KB      1.69%
+            SMU2:           0 B        64 KB      0.00%
+        IDT_LIST:           0 B        32 KB      0.00%
+```
 
 Cada placa tiene su directorio de build (`build-mcxw72`, `build-mcxw71`), independientes entre sí.
 `-p always` limpia el directorio indicado antes de compilar; no lo uses sobre un
