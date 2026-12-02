@@ -315,8 +315,16 @@ Desde el host, comprueba la conexión sin borrar ni escribir flash:
 docker run --rm --device /dev/ttyACM0 --entrypoint blhost mi-zephyr-curso -p /dev/ttyACM0 get-property 1
 ```
 
-La placa probada respondió `Success` y `Current Version = K3.1.0`. La versión es
-del bootloader, no identifica el firmware NBU instalado.
+Salida observada en la placa probada:
+
+```text
+Response status = 0 (0x0) Success.
+Response word 1 = 1258488064 (0x4b030100)
+Current Version = K3.1.0
+```
+
+La versión puede variar y corresponde al bootloader; no identifica el firmware
+NBU instalado.
 
 **Los siguientes comandos son destructivos.** El ejemplo BLE de la
 [nota de aplicación NXP AN14802](https://www.nxp.com/docs/en/application-note/AN14802.pdf)
@@ -420,16 +428,23 @@ west blobs -l 'mcxw71/mcxw71_nbu_ble[.]sb3$' fetch hal_nxp
 
 **La escritura de la NBU reemplaza el firmware de radio y no se puede respaldar
 con LinkServer**, así que no podrás restaurar el firmware original desde este
-flujo. Para entrar en modo ISP: desconecta la placa de toda alimentación, mantén
-pulsado SW3 mientras conectas el USB y suéltalo. (La documentación de Zephyr
-menciona "MCXW72" en ese paso por una errata; verifica el modo con `blhost`.)
+flujo. Para entrar en modo ISP: cierra Minicom u otra consola serie, desconecta la
+placa de toda alimentación, mantén pulsado SW3 mientras conectas el USB y suéltalo.
 Comprueba la comunicación sin escribir nada:
 
 ```bash
 docker run --rm --device /dev/ttyACM0 --entrypoint blhost mi-zephyr-curso -p /dev/ttyACM0 get-property 1
 ```
 
-En la placa probada respondió `Success` y `Current Version = K3.1.0`. Después,
+Salida observada en la placa probada:
+
+```text
+Response status = 0 (0x0) Success.
+Response word 1 = 1258488064 (0x4b030100)
+Current Version = K3.1.0
+```
+
+La versión puede variar y corresponde al bootloader, no al firmware NBU. Después,
 desde la raíz del proyecto en el host, con la placa en ISP:
 
 ```bash
