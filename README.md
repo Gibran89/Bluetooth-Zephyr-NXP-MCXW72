@@ -26,7 +26,7 @@ sobre Zephyr RTOS y las placas **NXP FRDM-MCXW72** y **FRDM-MCXW71**.
 ## 1. Construir la imagen
 
 ```bash
-git clone <url-del-repo> Bluetooth-Zephyr-NXP-MCXW72
+git clone https://github.com/Gibran89/Bluetooth-Zephyr-NXP-MCXW72.git
 ```
 
 ```bash
