@@ -393,6 +393,9 @@ teléfono conservaba un emparejamiento anterior (`BONDED` en nRF Connect), elimi
 el vínculo antes de conectar. Para volver a `blinky`, ejecuta `./flash.sh` sin
 argumentos.
 
+Para analizar esta práctica con el registro HCI de Android y Wireshark, consulta
+la [guía de BTSnoop y Heart Rate](docs/guia-btsnoop-heart-rate.md).
+
 ### 7.3 Ejemplo beacon
 
 Para compilar el beacon sin reemplazar `blinky`:
