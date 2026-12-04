@@ -398,17 +398,58 @@ la [guía de BTSnoop y Heart Rate](docs/guia-btsnoop-heart-rate.md).
 
 ### 7.3 Ejemplo beacon
 
-Para compilar el beacon sin reemplazar `blinky`:
+Este ejemplo usa el rol GAP **Broadcaster**: transmite un anuncio Eddystone-URL
+no conectable con la URL `http://www.zephyrproject.org`. El nombre completo
+`Test beacon` viaja en la respuesta de escaneo. No ofrece una conexión GATT ni
+notificaciones; para eso usa la prueba Heart Rate de las secciones 7.2 o 7.4.
+
+La NBU debe estar preparada previamente para la placa: consulta 7.1 para la
+MCXW72 y 7.4 para la MCXW71. Compila en el contenedor. Usa un directorio de build
+distinto para cada board:
 
 ```bash
 cd /workdir/zephyrproject
 west build -p always -b frdm_mcxw72 -d build-mcxw72-beacon zephyr/samples/bluetooth/beacon -- -DCONFIG_BUILD_OUTPUT_HEX=y
+west build -p always -b frdm_mcxw71 -d build-mcxw71-beacon zephyr/samples/bluetooth/beacon -- -DCONFIG_BUILD_OUTPUT_HEX=y
 ```
 
-Desde el host, una vez preparada la NBU y confirmada la placa, se puede indicar
-el HEX del ejemplo explícitamente con
-`./flash.sh zephyrproject/build-mcxw72-beacon/zephyr/zephyr.hex`. Compilar el
-ejemplo no verifica la radio: hay que comprobar el advertising en hardware.
+Desde el host, flashea solo el HEX correspondiente a la board conectada:
+
+```bash
+# FRDM-MCXW72
+./flash.sh zephyrproject/build-mcxw72-beacon/zephyr/zephyr.hex
+
+# FRDM-MCXW71
+BOARD=frdm_mcxw71 ./flash.sh zephyrproject/build-mcxw71-beacon/zephyr/zephyr.hex
+```
+
+Abre la consola serie a 115200 baudios y pulsa RESET. La salida debe incluir
+`Starting Beacon Demo`, `Bluetooth initialized` y `Beacon started, advertising
+as <dirección>`. El valor de la dirección depende del dispositivo y la
+configuración; puede ser privado y cambiar entre ejecuciones. Si aparece
+`Bluetooth init failed` o `Advertising failed to start`, revisa la NBU, la placa
+y la consola antes de continuar.
+
+En nRF Connect para Android:
+
+1. Abre **Scanner**, inicia el escaneo y busca `Test beacon`.
+2. Abre **More** o los detalles del anuncio para inspeccionar **Service Data**.
+  Debe aparecer el UUID Eddystone `0xFEAA`, frame type URL `0x10` y la URL
+  `http://www.zephyrproject.org`. Según la versión de la app, la fila puede
+  clasificarlo como `Physical Web Beacon`.
+3. Observa el RSSI, la dirección y el intervalo que presenta el scanner. El RSSI
+  depende de distancia, orientación e interferencia; la dirección también
+  puede cambiar por privacidad. La app escanea a intervalos propios, por lo que
+  su intervalo observado no es una medición precisa del intervalo de radio.
+4. Comprueba que no hay acción de **Connect** disponible: este advertising es
+  no conectable. No esperes servicios GATT ni una pestaña de notificaciones.
+
+Si no aparece, confirma primero en consola `Bluetooth initialized` y
+`Beacon started`, mantén el teléfono cerca, verifica que el escaneo esté activo
+y quita filtros de nRF Connect. Revisa que flasheaste el HEX de la board correcta
+y que la NBU de esa placa ya estaba preparada. Para volver a `blinky`, ejecuta
+`./flash.sh` sin argumentos para MCXW72 o `BOARD=frdm_mcxw71 ./flash.sh` para
+MCXW71.
 
 ### 7.4 FRDM-MCXW71: NBU y prueba BLE
 
